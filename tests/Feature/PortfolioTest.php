@@ -78,7 +78,8 @@ class PortfolioTest extends TestCase
 
         $this->get('/projects/safrimat-immo-mobile')
             ->assertStatus(200)
-            ->assertSee('contribution ponctuelle au backend Supabase');
+            ->assertSee('contribution ponctuelle au backend Supabase (hors déploiement)')
+            ->assertDontSee('Déploiement en production sur Google Play Store');
 
         $this->get('/projects/urgence-medicale-backend')
             ->assertStatus(200)

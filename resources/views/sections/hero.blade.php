@@ -75,12 +75,12 @@
                         <div class="w-full h-full rounded-full bg-slate-900 p-1">
                             <div class="relative w-full h-full rounded-full overflow-hidden border-2 border-cyan-400/50">
                                 <picture>
-                                    <source srcset="{{ asset('images/adama.webp') }}" type="image/webp">
+                                    <source srcset="{{ asset('images/adama.webp') }}?v={{ @filemtime(public_path('images/adama.webp')) }}" type="image/webp">
                                     <img
-                                        src="{{ asset('images/adama.png') }}"
+                                        src="{{ asset('images/adama.png') }}?v={{ @filemtime(public_path('images/adama.png')) }}"
                                         alt="{{ $ownerData['name'] ?? 'Adama Traoré' }}"
-                                        width="463"
-                                        height="387"
+                                        width="840"
+                                        height="840"
                                         fetchpriority="high"
                                         decoding="async"
                                         class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"

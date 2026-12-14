@@ -29,12 +29,12 @@
     <meta property="og:title" content="@yield('title') - {{ $ownerName }}">
     <meta property="og:description" content="{{ $metaDesc }}">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset('images/adama.png') }}">
+    <meta property="og:image" content="{{ asset('images/adama.png') }}?v={{ @filemtime(public_path('images/adama.png')) }}">
     <meta property="og:locale" content="{{ app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US' }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('title') - {{ $ownerName }}">
     <meta name="twitter:description" content="{{ $metaDesc }}">
-    <meta name="twitter:image" content="{{ asset('images/adama.png') }}">
+    <meta name="twitter:image" content="{{ asset('images/adama.png') }}?v={{ @filemtime(public_path('images/adama.png')) }}">
 
     <!-- Favicons -->
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">

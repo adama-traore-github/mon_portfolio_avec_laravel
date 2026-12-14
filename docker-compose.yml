@@ -4,14 +4,15 @@ services:
     container_name: portfolio_container
     ports:
       - "8080:80"
+    env_file:
+      - .env
     volumes:
       - .:/var/www/html
     command: >
       bash -c "chown -R www-data:www-data storage bootstrap/cache && apache2-foreground"
     environment:
-      APP_KEY: "base64:S1pZa1s7KqEhqIMYwMjuK4JZ/uCC1O23Xa5gtwzs2T8="
-      APP_ENV: local
-      APP_DEBUG: "true"
+      APP_ENV: ${APP_ENV:-production}
+      APP_DEBUG: ${APP_DEBUG:-false}
       SESSION_DRIVER: file
       DB_CONNECTION: sqlite
       DB_DATABASE: ":memory:"

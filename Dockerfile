@@ -38,8 +38,7 @@ RUN sed -ri -e "s!/var/www/html!${APACHE_DOCUMENT_ROOT}!g" /etc/apache2/apache2.
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
 # --- AJOUT : COMPILATION DES ASSETS (VITE) ---
-# C'est cette étape qui va créer le fameux fichier manifest.json manquant
-RUN npm install
+RUN npm ci
 RUN npm run build
 
 # 9. Attribution des permissions aux dossiers de cache et de stockage

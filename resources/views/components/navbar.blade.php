@@ -1,38 +1,61 @@
+@php
+    $ownerData = $owner ?? config('portfolio.owner', []);
+@endphp
+
 <nav class="fixed top-0 w-full z-50 transition-all duration-300 bg-slate-900/80 backdrop-blur-md border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
             <!-- Logo -->
             <div class="flex-shrink-0 flex items-center">
                 <a href="{{ route('home') }}" class="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent transform hover:scale-105 transition-transform duration-300">
-                    Adama TRAORE
+                    {{ $ownerData['short_name'] ?? 'Adama TRAORE' }}
                 </a>
             </div>
 
-            <!-- Desktop Menu -->
-            <div class="hidden md:flex space-x-8">
-                <x-nav-link href="#home" label="{{ __('Home') }}" />
-                <x-nav-link href="#projects" label="{{ __('Projects') }}" />
-                <x-nav-link href="#skills" label="{{ __('Skills') }}" />
-                <x-nav-link href="#experience" label="{{ __('Experience') }}" />
-                <x-nav-link href="#about" label="{{ __('About') }}" />
-                <x-nav-link href="#contact" label="{{ __('Contact') }}" />
-                
-                <!-- Desktop Theme Toggle -->
-                <button id="desktop-theme-btn" onclick="toggleTheme()" class="text-gray-300 hover:text-white focus:outline-none transition-colors" title="Changer le thème">
-                    <i class="fas fa-sun text-xl"></i>
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex items-center space-x-8">
+                <x-nav-link href="{{ route('home') }}#home" label="{{ __('Home') }}" />
+                <x-nav-link href="{{ route('home') }}#projects" label="{{ __('Projects') }}" />
+                <x-nav-link href="{{ route('home') }}#skills" label="{{ __('Skills') }}" />
+                <x-nav-link href="{{ route('home') }}#experience" label="{{ __('Experience') }}" />
+                <x-nav-link href="{{ route('home') }}#about" label="{{ __('About') }}" />
+                <x-nav-link href="{{ route('home') }}#contact" label="{{ __('Contact') }}" />
+
+                <!-- Bouton Thème Desktop -->
+                <button
+                    id="desktop-theme-btn"
+                    type="button"
+                    data-theme-toggle
+                    class="text-gray-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg p-1.5 transition-colors"
+                    title="{{ __('Toggle theme') }}"
+                    aria-label="{{ __('Toggle theme') }}"
+                >
+                    <i class="fas fa-sun text-xl" aria-hidden="true"></i>
                 </button>
-                
-                <!-- Language Switcher -->
-                <a href="{{ route('lang.switch', app()->getLocale() == 'fr' ? 'en' : 'fr') }}" class="flex items-center space-x-2 text-gray-300 hover:text-white transition-colors" title="{{ app()->getLocale() == 'fr' ? 'Switch to English' : 'Passer en Français' }}">
-                    <i class="fas fa-globe text-xl"></i>
+
+                <!-- Sélecteur de langue -->
+                <a
+                    href="{{ route('lang.switch', app()->getLocale() === 'fr' ? 'en' : 'fr') }}"
+                    class="flex items-center space-x-2 text-gray-300 hover:text-white focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg p-1.5 transition-colors"
+                    title="{{ app()->getLocale() === 'fr' ? 'Switch to English' : 'Passer en Français' }}"
+                    aria-label="{{ app()->getLocale() === 'fr' ? 'Switch to English' : 'Passer en Français' }}"
+                >
+                    <i class="fas fa-globe text-xl" aria-hidden="true"></i>
                     <span class="text-sm font-bold">{{ strtoupper(app()->getLocale()) }}</span>
                 </a>
             </div>
 
-            <!-- Mobile Menu Button -->
+            <!-- Bouton Menu Mobile -->
             <div class="md:hidden flex items-center">
-                <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <button
+                    id="mobile-menu-btn"
+                    type="button"
+                    class="text-gray-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg p-1.5"
+                    aria-label="{{ __('Open navigation menu') }}"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu"
+                >
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
                 </button>
@@ -40,66 +63,37 @@
         </div>
     </div>
 
-    <!-- Mobile Menu Panel -->
+    <!-- Panneau Menu Mobile -->
     <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-white/10">
-        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col items-center">
-            <x-mobile-nav-link href="#home" label="{{ __('Home') }}" />
-            <x-mobile-nav-link href="#projects" label="{{ __('Projects') }}" />
-            <x-mobile-nav-link href="#skills" label="{{ __('Skills') }}" />
-            <x-mobile-nav-link href="#experience" label="{{ __('Experience') }}" />
-            <x-mobile-nav-link href="#about" label="{{ __('About') }}" />
-            <x-mobile-nav-link href="#contact" label="{{ __('Contact') }}" />
-            
-            <!-- Mobile Theme Toggle -->
-            <button onclick="toggleTheme()" class="mt-4 px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors flex items-center gap-2">
-                <i id="mobile-theme-icon" class="fas fa-sun"></i>
+        <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3 flex flex-col items-center">
+            <x-mobile-nav-link href="{{ route('home') }}#home" label="{{ __('Home') }}" />
+            <x-mobile-nav-link href="{{ route('home') }}#projects" label="{{ __('Projects') }}" />
+            <x-mobile-nav-link href="{{ route('home') }}#skills" label="{{ __('Skills') }}" />
+            <x-mobile-nav-link href="{{ route('home') }}#experience" label="{{ __('Experience') }}" />
+            <x-mobile-nav-link href="{{ route('home') }}#about" label="{{ __('About') }}" />
+            <x-mobile-nav-link href="{{ route('home') }}#contact" label="{{ __('Contact') }}" />
+
+            <!-- Bouton Thème Mobile -->
+            <button
+                type="button"
+                data-theme-toggle
+                data-light-label="{{ __('Light Mode') }}"
+                data-dark-label="{{ __('Dark Mode') }}"
+                class="mt-4 px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors flex items-center gap-2"
+                aria-label="{{ __('Toggle theme') }}"
+            >
+                <i id="mobile-theme-icon" class="fas fa-sun" aria-hidden="true"></i>
                 <span id="mobile-theme-text">{{ __('Light Mode') }}</span>
             </button>
-            
-            <!-- Mobile Language Switcher -->
-            <a href="{{ route('lang.switch', app()->getLocale() == 'fr' ? 'en' : 'fr') }}" class="mt-4 px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors flex items-center gap-2">
-                <i class="fas fa-globe"></i>
-                <span>{{ app()->getLocale() == 'fr' ? 'Français' : 'English' }}</span>
+
+            <!-- Sélecteur de langue Mobile -->
+            <a
+                href="{{ route('lang.switch', app()->getLocale() === 'fr' ? 'en' : 'fr') }}"
+                class="mt-3 px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors flex items-center gap-2"
+            >
+                <i class="fas fa-globe" aria-hidden="true"></i>
+                <span>{{ app()->getLocale() === 'fr' ? 'English' : 'Français' }}</span>
             </a>
         </div>
     </div>
-
-    <script>
-        function toggleTheme() {
-            const html = document.documentElement;
-            html.classList.toggle('theme-light');
-            
-            const isLight = html.classList.contains('theme-light');
-            
-            if (isLight) {
-                localStorage.setItem('theme', 'light');
-            } else {
-                localStorage.removeItem('theme');
-            }
-            
-            updateThemeIcons(isLight);
-        }
-        
-        function updateThemeIcons(isLight) {
-            const desktopIcon = document.querySelector('#desktop-theme-btn i');
-            const mobileIcon = document.querySelector('#mobile-theme-icon');
-            const mobileText = document.querySelector('#mobile-theme-text');
-            
-            if (isLight) {
-                desktopIcon?.classList.replace('fa-sun', 'fa-moon');
-                mobileIcon?.classList.replace('fa-sun', 'fa-moon');
-                if (mobileText) mobileText.textContent = "{{ __('Dark Mode') }}";
-            } else {
-                desktopIcon?.classList.replace('fa-moon', 'fa-sun');
-                mobileIcon?.classList.replace('fa-moon', 'fa-sun');
-                if (mobileText) mobileText.textContent = "{{ __('Light Mode') }}";
-            }
-        }
-        
-        // Initialize icons on load
-        document.addEventListener('DOMContentLoaded', () => {
-             const isLight = document.documentElement.classList.contains('theme-light');
-             updateThemeIcons(isLight);
-        });
-    </script>
 </nav>

@@ -1,16 +1,16 @@
 @extends('layouts.app')
 
-@section('title', __('Accueil'))
+@section('title', __('Home'))
 
 @section('content')
-    @include('sections.hero')
+    @include('sections.hero', ['owner' => $owner])
     @include('sections.projects', ['projects' => $projects])
     @include('sections.skills', [
         'coreStack' => $coreStack,
         'skillCategories' => $skillCategories,
     ])
     @include('sections.experience', ['experiences' => $experiences])
-    @include('sections.certifications')
-    @include('sections.about')
-    @include('sections.contact')
+    @include('sections.certifications', ['certifications' => $certifications])
+    @include('sections.about', ['owner' => $owner])
+    @include('sections.contact', ['owner' => $owner])
 @endsection

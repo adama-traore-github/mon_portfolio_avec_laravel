@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -16,10 +18,11 @@ return Application::configure(basePath: dirname(__DIR__))
          * Cette ligne permet à Laravel de reconnaître les en-têtes HTTPS envoyés par Render.
          */
         $middleware->trustProxies(at: '*');
-        
-        // Localization Middleware
+
+        // Localisation et en-têtes de sécurité HTTP
         $middleware->web(append: [
-            \App\Http\Middleware\SetLocale::class,
+            SetLocale::class,
+            SecurityHeaders::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -5,7 +5,7 @@ namespace App\Services;
 class PortfolioService
 {
     /**
-     * Get all structured projects data.
+     * Retourne la liste structurée des projets.
      */
     public function getProjects(): array
     {
@@ -13,7 +13,21 @@ class PortfolioService
     }
 
     /**
-     * Get all professional experiences data.
+     * Recherche un projet par son identifiant unique.
+     */
+    public function findProjectById(string $id): ?array
+    {
+        foreach ($this->getProjects() as $project) {
+            if (($project['id'] ?? null) === $id) {
+                return $project;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Retourne les expériences professionnelles.
      */
     public function getExperiences(): array
     {
@@ -21,7 +35,7 @@ class PortfolioService
     }
 
     /**
-     * Get core technical stack.
+     * Retourne la stack technique principale.
      */
     public function getCoreStack(): array
     {
@@ -29,7 +43,7 @@ class PortfolioService
     }
 
     /**
-     * Get skill categories with items.
+     * Retourne les catégories de compétences.
      */
     public function getSkillCategories(): array
     {
@@ -37,7 +51,7 @@ class PortfolioService
     }
 
     /**
-     * Get know-hows list.
+     * Retourne les savoir-faire.
      */
     public function getKnowhows(): array
     {
@@ -45,7 +59,15 @@ class PortfolioService
     }
 
     /**
-     * Get owner details.
+     * Retourne les certifications.
+     */
+    public function getCertifications(): array
+    {
+        return config('portfolio.certifications', []);
+    }
+
+    /**
+     * Retourne les informations du propriétaire du portfolio.
      */
     public function getOwner(): array
     {

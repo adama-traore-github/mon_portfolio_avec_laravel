@@ -7,7 +7,7 @@ use Illuminate\Http\RedirectResponse;
 class LanguageController extends Controller
 {
     /**
-     * Switch application locale.
+     * Change la langue active en session après validation stricte.
      */
     public function switch(string $locale): RedirectResponse
     {
@@ -15,6 +15,6 @@ class LanguageController extends Controller
             session()->put('locale', $locale);
         }
 
-        return redirect()->back();
+        return redirect()->back(fallback: route('home'));
     }
 }

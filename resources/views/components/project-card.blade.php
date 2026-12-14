@@ -1,18 +1,19 @@
 @props([
-    'title', 
-    'tech', 
-    'desc', 
-    'link' => '#', 
+    'id' => null,
+    'title',
+    'tech',
+    'desc',
+    'link' => '#',
     'category' => 'web',
     'categoryName' => 'Application',
     'statusBadge' => 'repo',
     'statusLabel' => 'Code Source',
     'icon' => 'fa-laptop-code',
-    'mobileLink' => null, 
-    'deploy' => null, 
-    'color' => 'blue', 
+    'mobileLink' => null,
+    'deploy' => null,
+    'color' => 'blue',
     'showGithub' => true,
-    'isFeatured' => false
+    'isFeatured' => false,
 ])
 
 @php
@@ -66,19 +67,15 @@
     $theme = $colorClasses[$color] ?? $colorClasses['cyan'];
 @endphp
 
-<div data-category="{{ $category }}" class="project-card group relative bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 hover:border-cyan-500 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/20 flex flex-col transform hover:-translate-y-2 z-10">
-    
-    <!-- Top Header Banner -->
+<article data-category="{{ $category }}" class="project-card group relative bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 hover:border-cyan-500 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/20 flex flex-col transform hover:-translate-y-2 z-10">
+    <!-- En-tête de carte -->
     <div class="h-44 w-full bg-gradient-to-br {{ $theme['gradient'] }} p-6 flex flex-col justify-between relative overflow-hidden">
-        
-        <!-- Status & Category Badges Top Row -->
-        <div class="flex items-center justify-between z-10">
-            <!-- Category Badge -->
+        <!-- Badges catégorie & statut -->
+        <div class="flex items-center justify-between gap-2 z-10">
             <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-900/80 text-slate-300 border border-slate-700/50 backdrop-blur-sm">
-                <i class="fa-solid {{ $icon }} mr-1.5 {{ $theme['icon'] }}"></i>{{ $categoryName }}
+                <i class="fa-solid {{ $icon }} mr-1.5 {{ $theme['icon'] }}" aria-hidden="true"></i>{{ $categoryName }}
             </span>
 
-            <!-- Status Indicator -->
             @if($statusBadge === 'live')
                 <span class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-green-500/20 text-green-400 border border-green-500/30 backdrop-blur-sm shadow-sm">
                     <span class="relative flex h-2 w-2">
@@ -89,85 +86,100 @@
                 </span>
             @elseif($statusBadge === 'mobile')
                 <span class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 backdrop-blur-sm">
-                    <i class="fa-solid fa-mobile-screen"></i> {{ $statusLabel }}
+                    <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> {{ $statusLabel }}
                 </span>
             @elseif($statusBadge === 'npm')
                 <span class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-red-500/20 text-red-400 border border-red-500/30 backdrop-blur-sm">
-                    <i class="fa-brands fa-npm text-sm"></i> {{ $statusLabel }}
+                    <i class="fa-brands fa-npm text-sm" aria-hidden="true"></i> {{ $statusLabel }}
                 </span>
             @elseif($statusBadge === 'private')
                 <span class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 backdrop-blur-sm">
-                    <i class="fa-solid fa-lock text-amber-400 text-xs"></i> {{ $statusLabel }}
+                    <i class="fa-solid fa-lock text-amber-400 text-xs" aria-hidden="true"></i> {{ $statusLabel }}
                 </span>
             @else
                 <span class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 backdrop-blur-sm">
-                    <i class="fa-brands fa-github"></i> {{ $statusLabel }}
+                    <i class="fa-brands fa-github" aria-hidden="true"></i> {{ $statusLabel }}
                 </span>
             @endif
         </div>
 
-        <!-- Big Icon Center / Background Watermark -->
+        <!-- Titre & Stack -->
         <div class="z-10 flex items-center gap-3">
-            <div class="w-12 h-12 rounded-xl bg-slate-900/90 border border-slate-700/60 flex items-center justify-center text-2xl {{ $theme['icon'] }} shadow-md group-hover:scale-110 transition-transform">
-                <i class="fa-solid {{ $icon }}"></i>
+            <div class="w-12 h-12 rounded-xl bg-slate-900/90 border border-slate-700/60 flex items-center justify-center text-2xl {{ $theme['icon'] }} shadow-md group-hover:scale-110 transition-transform shrink-0">
+                <i class="fa-solid {{ $icon }}" aria-hidden="true"></i>
             </div>
-            <div>
-                <h3 class="text-xl font-extrabold text-white group-hover:text-cyan-400 transition-colors line-clamp-1">{{ $title }}</h3>
+            <div class="min-w-0">
+                <h3 class="text-xl font-extrabold text-white group-hover:text-cyan-400 transition-colors line-clamp-1">
+                    @if($id)
+                        <a href="{{ route('projects.show', ['id' => $id]) }}" class="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded">
+                            {{ $title }}
+                        </a>
+                    @else
+                        {{ $title }}
+                    @endif
+                </h3>
                 <span class="text-xs font-medium px-2.5 py-0.5 rounded-full border {{ $theme['badge'] }} inline-block truncate max-w-full">
                     {{ $tech }}
                 </span>
             </div>
         </div>
 
-        <!-- Decorative background icon -->
-        <i class="fa-solid {{ $icon }} absolute -right-4 -bottom-6 text-8xl text-white/5 pointer-events-none group-hover:scale-125 transition-transform duration-500"></i>
+        <i class="fa-solid {{ $icon }} absolute -right-4 -bottom-6 text-8xl text-white/5 pointer-events-none group-hover:scale-125 transition-transform duration-500" aria-hidden="true"></i>
     </div>
-    
-    <!-- Body Content -->
+
+    <!-- Description & Actions -->
     <div class="p-6 flex-1 flex flex-col justify-between">
         <p class="text-slate-300 mb-6 text-sm leading-relaxed flex-1">
             {{ $desc }}
         </p>
-        
-        <!-- Action Buttons Footer -->
-        <div class="pt-4 border-t border-slate-700/60 flex items-center justify-between gap-3 mt-auto">
+
+        <div class="pt-4 border-t border-slate-700/60 flex flex-wrap items-center justify-between gap-2 mt-auto">
             @if($deploy && $deploy !== 'soon')
                 @if(str_contains($deploy, 'npmjs.com'))
-                    <a href="{{ $deploy }}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white font-bold rounded-lg transition-all text-xs inline-flex items-center gap-2 shadow-lg shadow-red-600/20 hover:-translate-y-0.5">
-                        <i class="fa-brands fa-npm text-sm"></i>
-                        <span>Package npm</span>
+                    <a href="{{ $deploy }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-red-600 hover:bg-red-500 text-white font-bold rounded-lg transition-all text-xs inline-flex items-center gap-1.5 shadow-lg shadow-red-600/20 hover:-translate-y-0.5">
+                        <i class="fa-brands fa-npm text-sm" aria-hidden="true"></i>
+                        <span>{{ __('Package npm') }}</span>
                     </a>
                 @else
-                    <a href="{{ $deploy }}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-lg transition-all text-xs inline-flex items-center gap-2 shadow-lg shadow-cyan-500/20 hover:-translate-y-0.5">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        <span>Voir le site</span>
+                    <a href="{{ $deploy }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-lg transition-all text-xs inline-flex items-center gap-1.5 shadow-lg shadow-cyan-500/20 hover:-translate-y-0.5">
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        <span>{{ __('Visit site') }}</span>
                     </a>
                 @endif
             @elseif($deploy === 'soon')
-                <span class="px-3.5 py-2 bg-slate-900/90 text-amber-400 border border-amber-500/30 rounded-lg text-xs inline-flex items-center gap-2 shadow-sm font-semibold" title="Déploiement en cours / Bientôt disponible">
-                    <i class="fa-solid fa-clock text-amber-400 text-xs"></i>
-                    <span>Bientôt disponible</span>
+                <span class="px-3 py-2 bg-slate-900/90 text-amber-400 border border-amber-500/30 rounded-lg text-xs inline-flex items-center gap-1.5 shadow-sm font-semibold">
+                    <i class="fa-solid fa-clock text-amber-400 text-xs" aria-hidden="true"></i>
+                    <span>{{ __('Coming soon') }}</span>
                 </span>
             @endif
 
             @if($mobileLink)
-                <a href="{{ $mobileLink }}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-lg transition-all text-xs inline-flex items-center gap-2 shadow-lg shadow-purple-600/20 hover:-translate-y-0.5">
-                    <i class="fa-brands fa-google-play"></i>
-                    <span>Play Store</span>
+                <a href="{{ $mobileLink }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-lg transition-all text-xs inline-flex items-center gap-1.5 shadow-lg shadow-purple-600/20 hover:-translate-y-0.5">
+                    <i class="fa-brands fa-google-play" aria-hidden="true"></i>
+                    <span>{{ __('Play Store') }}</span>
                 </a>
             @endif
 
-            @if($showGithub && $link && $link !== '#')
-                <a href="{{ $link }}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-slate-900 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 rounded-lg transition-colors text-xs inline-flex items-center gap-1.5 ml-auto">
-                    <i class="fa-brands fa-github text-sm"></i>
-                    <span>Code</span>
-                </a>
-            @else
-                <span class="px-3 py-1.5 bg-slate-900/80 text-slate-400 border border-slate-700/60 rounded-lg text-xs inline-flex items-center gap-1.5 ml-auto cursor-help shadow-inner" title="Code source propriétaire (Dépôt d'entreprise privé)">
-                    <i class="fa-solid fa-lock text-amber-400 text-xs"></i>
-                    <span>Repo Privé</span>
-                </span>
-            @endif
+            <div class="flex items-center gap-2 ml-auto">
+                @if($id)
+                    <a href="{{ route('projects.show', ['id' => $id]) }}" class="px-3 py-2 bg-slate-900/90 hover:bg-slate-700 text-cyan-400 hover:text-white border border-slate-700 rounded-lg transition-colors text-xs inline-flex items-center gap-1.5 font-semibold">
+                        <i class="fa-solid fa-circle-info text-xs" aria-hidden="true"></i>
+                        <span>{{ __('Case study') }}</span>
+                    </a>
+                @endif
+
+                @if($showGithub && $link && $link !== '#')
+                    <a href="{{ $link }}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-slate-900 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 rounded-lg transition-colors text-xs inline-flex items-center gap-1.5">
+                        <i class="fa-brands fa-github text-sm" aria-hidden="true"></i>
+                        <span>{{ __('Code') }}</span>
+                    </a>
+                @else
+                    <span class="px-3 py-1.5 bg-slate-900/80 text-slate-400 border border-slate-700/60 rounded-lg text-xs inline-flex items-center gap-1.5 cursor-help shadow-inner" title="{{ __('Private repository tooltip') }}">
+                        <i class="fa-solid fa-lock text-amber-400 text-xs" aria-hidden="true"></i>
+                        <span>{{ __('Repo Privé') }}</span>
+                    </span>
+                @endif
+            </div>
         </div>
     </div>
-</div>
+</article>

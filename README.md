@@ -5,32 +5,41 @@ Portfolio web personnel présentant mes compétences, expériences professionnel
 ## 🛠️ Stack Technique
 
 - **Backend** : Laravel 12 (PHP 8.2+)
-- **Frontend & UI** : Blade Templates, TailwindCSS v4, Vite
+- **Frontend & UI** : Blade Templates, TailwindCSS v4, Vite (JS modulaire)
 - **Conteneurisation** : Docker, Docker Compose
 - **Qualité & Tests** : PHPUnit, Laravel Pint
 
-## 📂 Structure & Sections
+## 📂 Structure & Fonctionnalités
 
-- **À Propos (`about`)** : Parcours académique (Licence Génie Logiciel - UVBF), vision d'ingénierie et compétences transversales.
-- **Expérience (`experience`)** : 
-  - **Safrimat Burkina (CDD)** : Conception et développement d'applications métier internes pour les équipes commerciales, projets Safrimat Immo, Fruits & Légumes (Laravel, Flutter, Supabase, Firebase).
-  - **ETP4A** : Mentorat technique et formation en développement full-stack.
-- **Réalisations (`projects`)** : Showcase des solutions web, mobiles (dont APK List, Safrimat Immo), IA & multimédia (Auto-Recap), Java EE et back-offices en production ou privés avec filtrage dynamique et pagination réactive.
-- **Compétences & Certifications** : Core stack (Laravel, Flutter, Node.js, PostgreSQL, FastAPI, Docker), architecture logicielle, sécurité applicative (OWASP) et DevOps.
-- **Contact** : Formulaire et canaux professionnels directs.
+- **Accueil (`/`)** :
+  - **Hero & À Propos** : Positionnement Full-Stack, sécurité applicative (OWASP) et image optimisée WebP/PNG.
+  - **Réalisations (`projects`)** : Catalogue filtrable avec pagination réactive.
+  - **Compétences & Certifications** : Données centralisées dans `config/portfolio.php` via `PortfolioService`.
+  - **Expérience** : Parcours professionnel (Safrimat Burkina, ETP4A).
+  - **Contact sécurisé (`POST /contact`)** : Validation stricte (`ContactRequest`), protection CSRF, honeypot anti-spam, limitation de débit (`throttle:5,1`) et envoi via `ContactMail`.
+- **Études de cas (`/projects/{id}`)** : Page dédiée par projet avec stack détaillée, statut et liens directs.
+- **Internationalisation (`GET /lang/{locale}`)** : Support complet FR/EN (`lang/fr.json`, `lang/en.json`) avec validation stricte de la locale.
+- **SEO & Sécurité** : Meta descriptions, Open Graph / Twitter Cards, JSON-LD `Person`, `/sitemap.xml` dynamique, `robots.txt` et middleware `SecurityHeaders` (CSP, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`).
 
 ## 🚀 Installation & Lancement
 
 ```bash
 # Cloner le dépôt et installer les dépendances
 composer install
-npm install
+npm ci
 
 # Configuration de l'environnement
 cp .env.example .env
 php artisan key:generate
 
-# Démarrer en local
-npm run dev
+# Build des assets et démarrage en local
+npm run build
 php artisan serve
+```
+
+## ✅ Tests & Qualité
+
+```bash
+php artisan test
+./vendor/bin/pint --test
 ```

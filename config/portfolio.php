@@ -9,13 +9,76 @@ return [
 
     'owner' => [
         'name' => 'Adama Traoré',
+        'short_name' => 'Adama TRAORE',
         'title' => 'Ingénieur Logiciel Full-Stack | Laravel · Flutter · Node.js',
         'status' => 'Ouvert aux opportunités | Full-Stack Web & Mobile',
         'email' => 'traoreadama.dev@gmail.com',
         'github' => 'https://github.com/adama-traore-github',
         'linkedin' => 'https://www.linkedin.com/in/adama-traore-dev/',
+        'site_url' => 'https://adama-traore.me',
+        'location_key' => 'owner_location',
+        'availability_key' => 'owner_availability',
+        'degree_key' => 'owner_degree',
+        'positions_summary' => 'Safrimat (CDD) · ETP4A',
         'cv_link' => '/cv/CV_Adama_Traore.pdf',
         'show_cv' => false,
+    ],
+
+    'certifications' => [
+        [
+            'title' => 'Cloud Computing Basics',
+            'issuer' => 'Coursera',
+            'year' => '2023',
+            'url' => 'https://coursera.org/share/82854d951fcdd048dcf6209dfc72faa5',
+            'icon' => 'fa-cloud',
+            'brand' => false,
+            'color' => 'cyan',
+        ],
+        [
+            'title' => 'Terraform Basics',
+            'issuer' => 'Coursera',
+            'year' => '2023',
+            'url' => 'https://coursera.org/share/77215385e36789713519984c1dc5184b',
+            'icon' => 'fa-cubes-stacked',
+            'brand' => false,
+            'color' => 'blue',
+        ],
+        [
+            'title' => 'Premiers pas avec Azure',
+            'issuer' => 'Coursera',
+            'year' => '2023',
+            'url' => 'https://coursera.org/share/9cd6a7790a38068b289597f563240b58',
+            'icon' => 'fa-microsoft',
+            'brand' => true,
+            'color' => 'purple',
+        ],
+        [
+            'title' => 'Jenkins Delivery Pipeline',
+            'issuer' => 'Coursera',
+            'year' => '2023',
+            'url' => 'https://coursera.org/share/9e8706dfd07b9c90f785e720f85bbb2f',
+            'icon' => 'fa-jenkins',
+            'brand' => true,
+            'color' => 'orange',
+        ],
+        [
+            'title' => 'Ruby Scripting for DevOps',
+            'issuer' => 'Coursera',
+            'year' => '2023',
+            'url' => 'https://coursera.org/share/c7e5180882dac59a0e40810abf87522a',
+            'icon' => 'fa-gem',
+            'brand' => false,
+            'color' => 'red',
+        ],
+        [
+            'title' => 'Développeur Full Stack Web',
+            'issuer' => 'LinkedIn Learning',
+            'year' => '2023',
+            'url' => 'https://www.linkedin.com/posts/adama-traore-9a6150315_premiaeyrecertification-fullstack-daezveloppementweb-activity-7262390127597871106-ek-b',
+            'icon' => 'fa-laptop-code',
+            'brand' => false,
+            'color' => 'emerald',
+        ],
     ],
 
     'core_stack' => [
@@ -39,7 +102,7 @@ return [
                 ['name' => 'Python / FastAPI', 'icon' => 'fa-bolt', 'brand' => false],
                 ['name' => 'Conception d\'APIs RESTful', 'icon' => 'fa-network-wire', 'brand' => false],
                 ['name' => 'Sécurité Applicative & OWASP', 'icon' => 'fa-shield-halved', 'brand' => false],
-            ]
+            ],
         ],
         [
             'id' => 'frontend_mobile',
@@ -51,7 +114,7 @@ return [
                 ['name' => 'Tailwind CSS & JS (ES6+)', 'icon' => 'fa-css3-alt', 'brand' => true],
                 ['name' => 'Interfaces Web Responsive', 'icon' => 'fa-display', 'brand' => false],
                 ['name' => 'Gestion d\'État Mobile', 'icon' => 'fa-diagram-project', 'brand' => false],
-            ]
+            ],
         ],
         [
             'id' => 'databases_cloud',
@@ -63,7 +126,7 @@ return [
                 ['name' => 'BDD NoSQL & BaaS (Supabase, Firebase)', 'icon' => 'fa-bolt', 'brand' => false],
                 ['name' => 'Modélisation & Optimisation SQL', 'icon' => 'fa-table-cells', 'brand' => false],
                 ['name' => 'Intégration de Paiement (Stripe)', 'icon' => 'fa-credit-card', 'brand' => false],
-            ]
+            ],
         ],
         [
             'id' => 'devops_tools',
@@ -75,7 +138,7 @@ return [
                 ['name' => 'Git / GitHub Actions (CI/CD)', 'icon' => 'fa-git-alt', 'brand' => true],
                 ['name' => 'Environnement Linux / Bash', 'icon' => 'fa-terminal', 'brand' => false],
                 ['name' => 'Gestion de projet Agile (Scrum)', 'icon' => 'fa-rotate', 'brand' => false],
-            ]
+            ],
         ],
     ],
 
@@ -385,4 +448,3 @@ return [
         ],
     ],
 ];
-

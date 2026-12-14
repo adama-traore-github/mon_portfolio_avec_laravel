@@ -4,6 +4,44 @@ html {
     scroll-behavior: smooth;
 }
 
+.break-words {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.break-numbers {
+    word-break: break-all;
+}
+
+@keyframes bounce-slow {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.animate-bounce-slow {
+    animation: bounce-slow 4s infinite ease-in-out;
+}
+
+.filter-btn.active i {
+    color: #020617 !important;
+}
+
+.filter-btn.active .project-count-badge {
+    background-color: rgba(2, 6, 23, 0.3) !important;
+    color: #020617 !important;
+}
+
+.filter-btn:not(.active) .project-count-badge {
+    background-color: rgba(15, 23, 42, 0.7) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(51, 65, 85, 0.6) !important;
+}
+
 /* Light Theme */
 html.theme-light body {
     background-color: #ffffff;

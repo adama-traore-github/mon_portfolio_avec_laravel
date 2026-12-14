@@ -70,8 +70,15 @@ class PortfolioTest extends TestCase
         $this->get('/projects/auto-recap')
             ->assertStatus(200)
             ->assertSee('Auto-Recap')
-            ->assertSee('Python')
+            ->assertSee('Contexte & Problème')
+            ->assertSee('Ma Contribution')
+            ->assertSee('Capacités Clés')
+            ->assertSee('Repo Privé')
             ->assertDontSee('Architecture &amp; Flux de Traitement', false);
+
+        $this->get('/projects/safrimat-immo-mobile')
+            ->assertStatus(200)
+            ->assertSee('contribution ponctuelle au backend Supabase');
 
         $this->get('/projects/urgence-medicale-backend')
             ->assertStatus(200)

@@ -166,6 +166,9 @@ return [
             'mobile_link' => null,
             'show_github' => false,
             'is_featured' => true,
+            'context_key' => 'ctx_auto_recap',
+            'role_key' => 'role_solo_fullstack',
+            'features' => ['feat_auto_recap_1', 'feat_auto_recap_2', 'feat_auto_recap_3'],
         ],
         [
             'id' => 'safrimat-immo-mobile',
@@ -183,6 +186,9 @@ return [
             'mobile_link' => 'https://play.google.com/store/apps/details?id=com.safrimat.safrimat_immo&hl=fr_CH&pli=1',
             'show_github' => false,
             'is_featured' => true,
+            'context_key' => 'ctx_safrimat_immo_mobile',
+            'role_key' => 'role_front_minor_back',
+            'features' => ['feat_safrimat_immo_1', 'feat_safrimat_immo_2', 'feat_safrimat_immo_3'],
         ],
         [
             'id' => 'fruit-legumes-nutrition',
@@ -200,6 +206,9 @@ return [
             'mobile_link' => 'https://play.google.com/store/apps/details?id=com.safrimat.fruits_legumes_app&hl=fr',
             'show_github' => false,
             'is_featured' => true,
+            'context_key' => 'ctx_fruit_legumes',
+            'role_key' => 'role_active_front_back',
+            'features' => ['feat_fruit_legumes_1', 'feat_fruit_legumes_2', 'feat_fruit_legumes_3'],
         ],
         [
             'id' => 'secure-protocol',
@@ -217,6 +226,9 @@ return [
             'mobile_link' => null,
             'show_github' => false,
             'is_featured' => true,
+            'context_key' => 'ctx_secure_protocol',
+            'role_key' => 'role_solo_fullstack',
+            'features' => ['feat_secure_protocol_1', 'feat_secure_protocol_2', 'feat_secure_protocol_3'],
         ],
         [
             'id' => 'gestion-locative',
@@ -234,6 +246,9 @@ return [
             'mobile_link' => null,
             'show_github' => false,
             'is_featured' => true,
+            'context_key' => 'ctx_gestion_locative',
+            'role_key' => 'role_solo_fullstack',
+            'features' => ['feat_gestion_locative_1', 'feat_gestion_locative_2', 'feat_gestion_locative_3'],
         ],
         [
             'id' => 'i-love-sticker',
@@ -251,6 +266,9 @@ return [
             'mobile_link' => null,
             'show_github' => false,
             'is_featured' => true,
+            'context_key' => 'ctx_i_love_sticker',
+            'role_key' => 'role_solo_fullstack',
+            'features' => ['feat_i_love_sticker_1', 'feat_i_love_sticker_2', 'feat_i_love_sticker_3'],
         ],
         [
             'id' => 'urgence-medicale-mobile',
@@ -268,6 +286,9 @@ return [
             'mobile_link' => null,
             'show_github' => true,
             'is_featured' => true,
+            'context_key' => 'ctx_urgence_medicale_mobile',
+            'role_key' => 'role_solo_mobile',
+            'features' => ['feat_urgence_mobile_1', 'feat_urgence_mobile_2', 'feat_urgence_mobile_3'],
         ],
         [
             'id' => 'mon-portfolio',
@@ -285,6 +306,9 @@ return [
             'mobile_link' => null,
             'show_github' => true,
             'is_featured' => true,
+            'context_key' => 'ctx_mon_portfolio',
+            'role_key' => 'role_solo_fullstack',
+            'features' => ['feat_mon_portfolio_1', 'feat_mon_portfolio_2', 'feat_mon_portfolio_3'],
         ],
         /*
         [
@@ -321,6 +345,9 @@ return [
             'mobile_link' => null,
             'show_github' => false,
             'is_featured' => true,
+            'context_key' => 'ctx_safrimat_immo_web',
+            'role_key' => 'role_front_minor_back',
+            'features' => ['feat_safrimat_immo_1', 'feat_safrimat_immo_2', 'feat_safrimat_immo_3'],
         ],
         [
             'id' => 'urgence-medicale-backend',
@@ -338,6 +365,9 @@ return [
             'mobile_link' => null,
             'show_github' => true,
             'is_featured' => true,
+            'context_key' => 'ctx_urgence_medicale_backend',
+            'role_key' => 'role_solo_backend',
+            'features' => ['feat_urgence_backend_1', 'feat_urgence_backend_2', 'feat_urgence_backend_3'],
             'architecture_steps' => [
                 'API REST Express',
                 'Firebase Admin SDK',
@@ -361,6 +391,9 @@ return [
             'mobile_link' => null,
             'show_github' => false,
             'is_featured' => true,
+            'context_key' => 'ctx_apk_list',
+            'role_key' => 'role_solo_fullstack',
+            'features' => ['feat_apk_list_1', 'feat_apk_list_2', 'feat_apk_list_3'],
         ],
         [
             'id' => 'event-api',
@@ -378,6 +411,9 @@ return [
             'mobile_link' => null,
             'show_github' => true,
             'is_featured' => true,
+            'context_key' => 'ctx_event_api',
+            'role_key' => 'role_solo_backend',
+            'features' => ['feat_event_api_1', 'feat_event_api_2', 'feat_event_api_3'],
             'architecture_steps' => [
                 'Auth JWT & RBAC',
                 'API REST Express',
@@ -400,6 +436,9 @@ return [
             'mobile_link' => null,
             'show_github' => true,
             'is_featured' => true,
+            'context_key' => 'ctx_shopeasy',
+            'role_key' => 'role_solo_mobile',
+            'features' => ['feat_shopeasy_1', 'feat_shopeasy_2', 'feat_shopeasy_3'],
         ],
         [
             'id' => 'immogestion',
@@ -417,6 +456,9 @@ return [
             'mobile_link' => null,
             'show_github' => true,
             'is_featured' => true,
+            'context_key' => 'ctx_immogestion',
+            'role_key' => 'role_solo_fullstack',
+            'features' => ['feat_immogestion_1', 'feat_immogestion_2', 'feat_immogestion_3'],
         ],
         [
             'id' => 'lovematch',
@@ -434,6 +476,9 @@ return [
             'mobile_link' => null,
             'show_github' => true,
             'is_featured' => true,
+            'context_key' => 'ctx_lovematch',
+            'role_key' => 'role_solo_fullstack',
+            'features' => ['feat_lovematch_1', 'feat_lovematch_2', 'feat_lovematch_3'],
         ],
     ],
 

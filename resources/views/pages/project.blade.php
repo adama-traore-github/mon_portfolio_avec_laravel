@@ -63,6 +63,38 @@
                 </p>
             </div>
 
+            @if(!empty($project['context_key']) || !empty($project['role_key']))
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    @if(!empty($project['context_key']))
+                        <div class="bg-slate-900/70 border border-slate-700/70 rounded-2xl p-6">
+                            <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-3">{{ __('Context & Problem') }}</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">{{ __($project['context_key']) }}</p>
+                        </div>
+                    @endif
+
+                    @if(!empty($project['role_key']))
+                        <div class="bg-slate-900/70 border border-slate-700/70 rounded-2xl p-6">
+                            <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-3">{{ __('My Contribution') }}</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">{{ __($project['role_key']) }}</p>
+                        </div>
+                    @endif
+                </div>
+            @endif
+
+            @if(!empty($project['features']))
+                <div class="bg-slate-900/70 border border-slate-700/70 rounded-2xl p-6">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-4">{{ __('Key Capabilities') }}</h3>
+                    <ul class="space-y-3">
+                        @foreach($project['features'] as $featureKey)
+                            <li class="flex items-start gap-3 text-sm text-slate-300">
+                                <i class="fa-solid fa-circle-check text-emerald-400 mt-1 shrink-0" aria-hidden="true"></i>
+                                <span>{{ __($featureKey) }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             @if(!empty($project['architecture_steps']))
                 <div class="bg-slate-900/70 border border-slate-700/70 rounded-2xl p-6">
                     <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-4">{{ __('Architecture & Pipeline') }}</h3>
@@ -82,19 +114,18 @@
                 </div>
             @endif
 
-            @if(!empty($project['highlights']))
+            {{-- Captures d'écran du projet (à décommenter lorsque les images WebP seront ajoutées dans public/images/projects/)
+            @if(!empty($project['screenshots']))
                 <div class="bg-slate-900/70 border border-slate-700/70 rounded-2xl p-6">
-                    <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-4">{{ __('Key Engineering Choices') }}</h3>
-                    <ul class="space-y-3">
-                        @foreach($project['highlights'] as $highlightKey)
-                            <li class="flex items-start gap-3 text-sm text-slate-300">
-                                <i class="fa-solid fa-circle-check text-emerald-400 mt-1 shrink-0" aria-hidden="true"></i>
-                                <span>{{ __($highlightKey) }}</span>
-                            </li>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-4">{{ __('Screenshots') }}</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        @foreach($project['screenshots'] as $shot)
+                            <img src="{{ asset($shot) }}" alt="{{ __($project['title']) }}" loading="lazy" class="rounded-xl border border-slate-700 w-full h-auto object-cover">
                         @endforeach
-                    </ul>
+                    </div>
                 </div>
             @endif
+            --}}
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="bg-slate-900/70 border border-slate-700/70 rounded-2xl p-6">

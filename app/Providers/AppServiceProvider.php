@@ -2,16 +2,15 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\URL; // <--- TRÈS IMPORTANT : AJOUTE CETTE LIGNE
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\ServiceProvider; // <--- TRÈS IMPORTANT : AJOUTE CETTE LIGNE
 
 class AppServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
      */
-    public function register():
-     void
+    public function register(): void
     {
         //
     }

@@ -63,6 +63,39 @@
                 </p>
             </div>
 
+            @if(!empty($project['architecture_steps']))
+                <div class="bg-slate-900/70 border border-slate-700/70 rounded-2xl p-6">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-4">{{ __('Architecture & Pipeline') }}</h3>
+                    <div class="flex flex-wrap items-center gap-3">
+                        @foreach($project['architecture_steps'] as $index => $step)
+                            <div class="inline-flex items-center gap-2.5 bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-xs font-semibold text-white">
+                                <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 flex items-center justify-center text-[11px] font-bold">
+                                    {{ $index + 1 }}
+                                </span>
+                                <span>{{ $step }}</span>
+                            </div>
+                            @if(!$loop->last)
+                                <i class="fa-solid fa-arrow-right text-xs text-slate-500" aria-hidden="true"></i>
+                            @endif
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            @if(!empty($project['highlights']))
+                <div class="bg-slate-900/70 border border-slate-700/70 rounded-2xl p-6">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-4">{{ __('Key Engineering Choices') }}</h3>
+                    <ul class="space-y-3">
+                        @foreach($project['highlights'] as $highlightKey)
+                            <li class="flex items-start gap-3 text-sm text-slate-300">
+                                <i class="fa-solid fa-circle-check text-emerald-400 mt-1 shrink-0" aria-hidden="true"></i>
+                                <span>{{ __($highlightKey) }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="bg-slate-900/70 border border-slate-700/70 rounded-2xl p-6">
                     <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-4">{{ __('Technical Stack') }}</h3>
@@ -103,10 +136,10 @@
                                 <span>{{ __('Code') }}</span>
                             </a>
                         @else
-                            <p class="text-xs text-slate-400 leading-relaxed w-full mt-2">
-                                <i class="fa-solid fa-lock text-amber-400 mr-1.5" aria-hidden="true"></i>
-                                {{ __('Private codebase notice') }}
-                            </p>
+                            <span class="px-4 py-2 bg-slate-800 text-slate-300 border border-slate-700 rounded-lg text-xs font-semibold inline-flex items-center gap-2">
+                                <i class="fa-solid fa-lock text-amber-400" aria-hidden="true"></i>
+                                <span>{{ __('Repo Privé') }}</span>
+                            </span>
                         @endif
                     </div>
                 </div>

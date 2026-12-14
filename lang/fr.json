@@ -125,6 +125,7 @@
     "DevOps & Intégration Continue": "DevOps & Intégration Continue",
     "My journey in software engineering and application development within innovative companies.": "Mon parcours en ingénierie logicielle et développement d'applications au sein d'entreprises innovantes.",
     "1 an 8 mois": "1 an 8 mois",
+    "Depuis Oct. 2024": "Depuis Oct. 2024",
     "2 ans": "2 ans",
     "Déc. 2024 – Juil. 2026": "Déc. 2024 – Juil. 2026",
     "Oct. 2024 – Présent": "Oct. 2024 – Présent",
@@ -187,6 +188,10 @@
     "Technical Stack": "Stack Technique",
     "Access & Links": "Accès & Liens",
     "Related projects": "Autres réalisations",
-    "Private codebase notice": "Le code source de ce projet est propriétaire (dépôt privé). Contactez-moi pour une présentation technique ou une démonstration.",
-    "Meta Description": "Portfolio d'Adama Traoré, Ingénieur Logiciel Full-Stack spécialisé en Laravel, Flutter, Node.js, architecture d'APIs et sécurité applicative (OWASP)."
+    "Meta Description": "Portfolio d'Adama Traoré, Ingénieur Logiciel Full-Stack spécialisé en Laravel, Flutter, Node.js, architecture d'APIs et sécurité applicative (OWASP).",
+    "Architecture & Pipeline": "Architecture & Flux de Traitement",
+    "Key Engineering Choices": "Choix Techniques & Garanties",
+    "NotFoundTitle": "Page introuvable",
+    "NotFoundDesc": "La ressource demandée n'existe pas ou a été déplacée.",
+    "Back Home": "Retour à l'accueil"
 }

@@ -17,9 +17,10 @@ Portfolio web personnel présentant mes compétences, expériences professionnel
   - **Compétences & Certifications** : Données centralisées dans `config/portfolio.php` via `PortfolioService`.
   - **Expérience** : Parcours professionnel (Safrimat Burkina, ETP4A).
   - **Contact sécurisé (`POST /contact`)** : Validation stricte (`ContactRequest`), protection CSRF, honeypot anti-spam, limitation de débit (`throttle:5,1`) et envoi via `ContactMail`.
-- **Études de cas (`/projects/{id}`)** : Page dédiée par projet avec stack détaillée, statut et liens directs.
+- **Études de cas (`/projects/{id}`)** : Page dédiée par projet avec diagramme de flux d'architecture (`architecture_steps` sur projets open-source), stack et liens directs.
 - **Internationalisation (`GET /lang/{locale}`)** : Support complet FR/EN (`lang/fr.json`, `lang/en.json`) avec validation stricte de la locale.
-- **SEO & Sécurité** : Meta descriptions, Open Graph / Twitter Cards, JSON-LD `Person`, `/sitemap.xml` dynamique, `robots.txt` et middleware `SecurityHeaders` (CSP, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`).
+- **SEO, Résilience & Sécurité** : Meta descriptions, Open Graph / Twitter Cards, JSON-LD `Person`, `/sitemap.xml` dynamique, `robots.txt`, pages d'erreur `404`/`500` personnalisées et middleware `SecurityHeaders` (CSP, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`).
+- **CI/CD** : Workflow GitHub Actions (`.github/workflows/ci.yml`) exécutant build Vite, contrôle Pint et tests PHPUnit.
 
 ## 🚀 Installation & Lancement
 

@@ -168,23 +168,6 @@ return [
             'is_featured' => true,
         ],
         [
-            'id' => 'apk-list',
-            'title' => 'APK List',
-            'tech' => 'Flutter / Android Natif / PostgreSQL',
-            'color' => 'cyan',
-            'category' => 'mobile',
-            'category_name' => 'Application Mobile',
-            'status_badge' => 'private',
-            'status_label' => 'Repo Privé',
-            'icon' => 'fa-mobile-screen',
-            'desc_key' => 'desc_apk_list',
-            'link' => '#',
-            'deploy' => null,
-            'mobile_link' => null,
-            'show_github' => false,
-            'is_featured' => true,
-        ],
-        [
             'id' => 'safrimat-immo-mobile',
             'title' => 'Safrimat Immo (Mobile)',
             'tech' => 'Flutter / Supabase',
@@ -303,6 +286,7 @@ return [
             'show_github' => true,
             'is_featured' => true,
         ],
+        /*
         [
             'id' => 'scoops-fab',
             'title' => 'SCOOPS FAB',
@@ -320,6 +304,7 @@ return [
             'show_github' => false,
             'is_featured' => true,
         ],
+        */
         [
             'id' => 'safrimat-immo-web',
             'title' => 'Safrimat Immo (Web)',
@@ -353,6 +338,29 @@ return [
             'mobile_link' => null,
             'show_github' => true,
             'is_featured' => true,
+            'architecture_steps' => [
+                'API REST Express',
+                'Firebase Admin SDK',
+                'WebSockets Socket.IO',
+                'Cron Rotation Gardes',
+            ],
+        ],
+        [
+            'id' => 'apk-list',
+            'title' => 'APK List',
+            'tech' => 'Flutter / Android Natif / PostgreSQL',
+            'color' => 'cyan',
+            'category' => 'mobile',
+            'category_name' => 'Application Mobile',
+            'status_badge' => 'private',
+            'status_label' => 'Repo Privé',
+            'icon' => 'fa-mobile-screen',
+            'desc_key' => 'desc_apk_list',
+            'link' => '#',
+            'deploy' => null,
+            'mobile_link' => null,
+            'show_github' => false,
+            'is_featured' => true,
         ],
         [
             'id' => 'event-api',
@@ -370,6 +378,11 @@ return [
             'mobile_link' => null,
             'show_github' => true,
             'is_featured' => true,
+            'architecture_steps' => [
+                'Auth JWT & RBAC',
+                'API REST Express',
+                'Paiements Stripe',
+            ],
         ],
         [
             'id' => 'shopeasy',
@@ -436,7 +449,7 @@ return [
             'color' => 'emerald',
         ],
         [
-            'duration' => '2 ans',
+            'duration' => 'Depuis Oct. 2024',
             'period' => 'Oct. 2024 – Présent',
             'company' => 'ETP4A',
             'location_type' => 'Remote',

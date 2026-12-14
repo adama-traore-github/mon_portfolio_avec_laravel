@@ -125,6 +125,7 @@
     "DevOps & Intégration Continue": "DevOps & Continuous Integration",
     "My journey in software engineering and application development within innovative companies.": "My journey in software engineering and application development within innovative companies.",
     "1 an 8 mois": "1 yr 8 mos",
+    "Depuis Oct. 2024": "Since Oct. 2024",
     "2 ans": "2 yrs",
     "Déc. 2024 – Juil. 2026": "Dec. 2024 – Jul. 2026",
     "Oct. 2024 – Présent": "Oct. 2024 – Present",
@@ -187,6 +188,10 @@
     "Technical Stack": "Technical Stack",
     "Access & Links": "Access & Links",
     "Related projects": "Other Projects",
-    "Private codebase notice": "This project's source code is proprietary (private repository). Contact me for a technical walkthrough or demo.",
-    "Meta Description": "Portfolio of Adama Traoré, Full-Stack Software Engineer specializing in Laravel, Flutter, Node.js, REST API architecture, and application security (OWASP)."
+    "Meta Description": "Portfolio of Adama Traoré, Full-Stack Software Engineer specializing in Laravel, Flutter, Node.js, REST API architecture, and application security (OWASP).",
+    "Architecture & Pipeline": "Architecture & Processing Flow",
+    "Key Engineering Choices": "Engineering Choices & Guarantees",
+    "NotFoundTitle": "Page not found",
+    "NotFoundDesc": "The requested resource does not exist or has been moved.",
+    "Back Home": "Back to home"
 }

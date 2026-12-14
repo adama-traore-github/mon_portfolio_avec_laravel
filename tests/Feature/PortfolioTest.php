@@ -25,6 +25,8 @@ class PortfolioTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('APK List');
         $response->assertSee('Flutter / Android Natif / PostgreSQL');
+        $response->assertSeeInOrder(['Urgence Médicale (Backend API)', 'APK List']);
+        $response->assertDontSee('SCOOPS FAB');
     }
 
     public function test_home_page_displays_core_stack_fastapi(): void
@@ -68,10 +70,20 @@ class PortfolioTest extends TestCase
         $this->get('/projects/auto-recap')
             ->assertStatus(200)
             ->assertSee('Auto-Recap')
-            ->assertSee('Python');
+            ->assertSee('Python')
+            ->assertDontSee('Architecture &amp; Flux de Traitement', false);
+
+        $this->get('/projects/urgence-medicale-backend')
+            ->assertStatus(200)
+            ->assertSee('API REST Express')
+            ->assertSee('WebSockets Socket.IO');
+
+        $this->get('/projects/scoops-fab')
+            ->assertStatus(404);
 
         $this->get('/projects/projet-inexistant')
-            ->assertStatus(404);
+            ->assertStatus(404)
+            ->assertSee('Page introuvable');
     }
 
     public function test_sitemap_xml_contains_home_and_projects(): void

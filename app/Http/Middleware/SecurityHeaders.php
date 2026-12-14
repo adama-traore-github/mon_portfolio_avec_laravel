@@ -28,10 +28,10 @@ class SecurityHeaders
             ."style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; "
             ."font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; "
             ."img-src 'self' data:; "
-            ."connect-src 'self'; "
+            ."connect-src 'self' https://formsubmit.co; "
             ."frame-ancestors 'self'; "
             ."base-uri 'self'; "
-            ."form-action 'self';"
+            ."form-action 'self' https://formsubmit.co;"
         );
 
         return $response;

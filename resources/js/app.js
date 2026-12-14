@@ -270,8 +270,6 @@ function initContactForm() {
         const sendLabel = form.dataset.sendLabel || 'Send Message';
         const successLabel = form.dataset.successLabel || 'Message sent!';
         const errorLabel = form.dataset.errorLabel || 'Error occurred';
-        const rateLimitLabel = form.dataset.rateLimitLabel || errorLabel;
-        const validationLabel = form.dataset.validationLabel || errorLabel;
 
         submitButton.disabled = true;
         submitButton.innerHTML = `<i class="fa-solid fa-spinner animate-spin" aria-hidden="true"></i> <span>${sendingLabel}</span>`;
@@ -282,25 +280,17 @@ function initContactForm() {
                 body: new FormData(form),
                 headers: {
                     Accept: 'application/json',
-                    'X-Requested-With': 'XMLHttpRequest',
                 },
             });
 
             const payload = await response.json().catch(() => ({}));
 
-            if (!response.ok) {
-                if (response.status === 429) {
-                    setFeedback(rateLimitLabel, true);
-                } else if (response.status === 422) {
-                    const firstError = payload.errors ? Object.values(payload.errors).flat()[0] : null;
-                    setFeedback(firstError || validationLabel, true);
-                } else {
-                    setFeedback(payload.message || errorLabel, true);
-                }
+            if (!response.ok || payload.success === false || payload.success === 'false') {
+                setFeedback(payload.message || errorLabel, true);
                 return;
             }
 
-            setFeedback(payload.message || successLabel, false);
+            setFeedback(successLabel, false);
             form.reset();
         } catch {
             setFeedback(errorLabel, true);

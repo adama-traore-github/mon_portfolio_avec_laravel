@@ -1,5 +1,6 @@
 @php
     $ownerData = $owner ?? config('portfolio.owner', []);
+    $ownerEmail = $ownerData['email'] ?? 'traoreadama.dev@gmail.com';
 @endphp
 
 <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 min-h-screen flex flex-col justify-center scroll-mt-20">
@@ -26,8 +27,8 @@
                         </div>
                         <div>
                             <span class="text-xs text-slate-400 block font-medium">{{ __('Direct Email') }}</span>
-                            <a href="mailto:{{ $ownerData['email'] ?? '' }}" class="text-sm font-bold text-white hover:text-cyan-400 transition-colors">
-                                {{ $ownerData['email'] ?? '' }}
+                            <a href="mailto:{{ $ownerEmail }}" class="text-sm font-bold text-white hover:text-cyan-400 transition-colors">
+                                {{ $ownerEmail }}
                             </a>
                         </div>
                     </div>
@@ -65,29 +66,26 @@
             </div>
         </div>
 
-        <!-- Formulaire de contact sécurisé -->
+        <!-- Formulaire de contact (FormSubmit) -->
         <div class="lg:col-span-7 bg-slate-800/80 backdrop-blur-md rounded-3xl p-8 md:p-10 border border-slate-700/80 shadow-xl">
             <div id="form-message" role="status" aria-live="polite" class="mb-4 text-center text-sm font-medium rounded-xl px-4 py-3 hidden"></div>
 
             <form
                 id="contact-form"
-                action="{{ route('contact.send') }}"
+                action="https://formsubmit.co/ajax/{{ $ownerEmail }}"
                 method="POST"
                 class="space-y-5"
                 data-sending-label="{{ __('Sending...') }}"
                 data-send-label="{{ __('Send Message') }}"
                 data-success-label="{{ __('Message sent!') }}"
                 data-error-label="{{ __('Error occurred') }}"
-                data-rate-limit-label="{{ __('Too many requests') }}"
-                data-validation-label="{{ __('Validation error') }}"
             >
-                @csrf
-
-                <!-- Champ honeypot anti-spam -->
-                <div class="hidden" aria-hidden="true">
-                    <label for="website">Website</label>
-                    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-                </div>
+                <input type="hidden" name="_subject" value="Nouveau message depuis votre portfolio">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="{{ url('/#contact') }}" id="form-submit-success">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_autoresponse" value="Merci pour votre message. Je vous répondrai dès que possible !">
+                <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>

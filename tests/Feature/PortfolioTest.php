@@ -2,8 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Mail\ContactMail;
-use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class PortfolioTest extends TestCase
@@ -45,10 +43,12 @@ class PortfolioTest extends TestCase
         $response->assertHeader('X-Frame-Options', 'SAMEORIGIN');
         $response->assertHeader('X-Content-Type-Options', 'nosniff');
         $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-        $response->assertHeader('Content-Security-Policy');
+        $csp = (string) $response->headers->get('Content-Security-Policy');
+        $this->assertStringContainsString('https://formsubmit.co', $csp);
         $response->assertSee('<html lang="fr">', false);
         $response->assertSee('application/ld+json', false);
         $response->assertSee('og:title', false);
+        $response->assertSee('https://formsubmit.co/ajax/', false);
     }
 
     public function test_language_switch_updates_locale_and_ignores_invalid_locale(): void
@@ -93,59 +93,6 @@ class PortfolioTest extends TestCase
         $response->assertStatus(200);
         $response->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
         $response->assertSee('/projects/auto-recap', false);
-    }
-
-    public function test_contact_endpoint_validates_and_dispatches_mail(): void
-    {
-        Mail::fake();
-
-        $response = $this->postJson('/contact', [
-            'name' => 'Moussa Ouédraogo',
-            'email' => 'moussa@example.com',
-            'subject' => 'Proposition de projet',
-            'message' => 'Bonjour Adama, nous souhaitons collaborer sur une API Laravel.',
-        ]);
-
-        $response->assertStatus(200)
-            ->assertJsonStructure(['message']);
-
-        Mail::assertSent(ContactMail::class, function (ContactMail $mail): bool {
-            return $mail->payload['email'] === 'moussa@example.com'
-                && $mail->payload['name'] === 'Moussa Ouédraogo';
-        });
-    }
-
-    public function test_contact_endpoint_rejects_invalid_payload(): void
-    {
-        Mail::fake();
-
-        $response = $this->postJson('/contact', [
-            'name' => 'A',
-            'email' => 'not-an-email',
-            'subject' => 'Sujet arbitraire',
-            'message' => 'Court',
-        ]);
-
-        $response->assertStatus(422)
-            ->assertJsonValidationErrors(['name', 'email', 'subject', 'message']);
-
-        Mail::assertNothingSent();
-    }
-
-    public function test_contact_endpoint_silently_ignores_honeypot(): void
-    {
-        Mail::fake();
-
-        $response = $this->postJson('/contact', [
-            'name' => 'Bot Spam',
-            'email' => 'bot@example.com',
-            'subject' => 'Autre',
-            'message' => 'Message automatisé envoyé par un robot.',
-            'website' => 'https://spam.example.com',
-        ]);
-
-        $response->assertStatus(200);
-        Mail::assertNothingSent();
     }
 
     public function test_translation_files_have_identical_keys(): void

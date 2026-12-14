@@ -16,7 +16,7 @@ Portfolio web personnel présentant mes compétences, expériences professionnel
   - **Réalisations (`projects`)** : Catalogue filtrable avec pagination réactive.
   - **Compétences & Certifications** : Données centralisées dans `config/portfolio.php` via `PortfolioService`.
   - **Expérience** : Parcours professionnel (Safrimat Burkina, ETP4A).
-  - **Contact sécurisé (`POST /contact`)** : Validation stricte (`ContactRequest`), protection CSRF, honeypot anti-spam, limitation de débit (`throttle:5,1`) et envoi via `ContactMail`.
+  - **Contact** : Formulaire AJAX via FormSubmit avec validation HTML5, champ honeypot (`_honey`) et vérification HTTP stricte (`response.ok`).
 - **Études de cas (`/projects/{id}`)** : Page dédiée par projet avec diagramme de flux d'architecture (`architecture_steps` sur projets open-source), stack et liens directs.
 - **Internationalisation (`GET /lang/{locale}`)** : Support complet FR/EN (`lang/fr.json`, `lang/en.json`) avec validation stricte de la locale.
 - **SEO, Résilience & Sécurité** : Meta descriptions, Open Graph / Twitter Cards, JSON-LD `Person`, `/sitemap.xml` dynamique, `robots.txt`, pages d'erreur `404`/`500` personnalisées et middleware `SecurityHeaders` (CSP, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`).

@@ -181,7 +181,7 @@
     @if(!empty($relatedProjects))
         <div class="mt-16">
             <h2 class="text-2xl font-bold text-white mb-6">{{ __('Related projects') }}</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid auto-rows-fr items-stretch grid-cols-1 md:grid-cols-3 gap-6">
                 @foreach($relatedProjects as $related)
                     <x-project-card
                         :id="$related['id']"
@@ -193,7 +193,7 @@
                         :statusBadge="$related['status_badge']"
                         :statusLabel="__($related['status_label'])"
                         :icon="$related['icon']"
-                        :desc="__($related['desc_key'])"
+                        :desc="__($related['summary_key'] ?? $related['desc_key'])"
                         :link="$related['link']"
                         :deploy="$related['deploy'] ?? null"
                         :mobileLink="$related['mobile_link'] ?? null"

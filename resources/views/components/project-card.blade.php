@@ -67,7 +67,7 @@
     $theme = $colorClasses[$color] ?? $colorClasses['cyan'];
 @endphp
 
-<article data-category="{{ $category }}" class="project-card group relative bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 hover:border-cyan-500 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/20 flex flex-col transform hover:-translate-y-2 z-10">
+<article data-category="{{ $category }}" class="project-card group relative h-full w-full bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 hover:border-cyan-500 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/20 flex flex-col transform hover:-translate-y-2 z-10">
     <!-- En-tête de carte -->
     <div class="h-44 w-full bg-gradient-to-br {{ $theme['gradient'] }} p-6 flex flex-col justify-between relative overflow-hidden">
         <!-- Badges catégorie & statut -->
@@ -129,7 +129,7 @@
 
     <!-- Description & Actions -->
     <div class="p-6 flex-1 flex flex-col justify-between">
-        <p class="text-slate-300 mb-6 text-sm leading-relaxed flex-1">
+        <p class="text-slate-300 mb-6 text-sm leading-relaxed line-clamp-3 min-h-[4.3rem]">
             {{ $desc }}
         </p>
 

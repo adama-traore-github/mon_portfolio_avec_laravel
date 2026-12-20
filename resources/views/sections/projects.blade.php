@@ -31,7 +31,7 @@
 
     <!-- Grille des projets -->
     <div class="relative overflow-hidden" id="projects-container">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-500 ease-out" id="projects-grid">
+        <div class="grid auto-rows-fr items-stretch grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-500 ease-out" id="projects-grid">
             @foreach($projects as $project)
                 <x-project-card
                     :id="$project['id']"
@@ -43,7 +43,7 @@
                     :statusBadge="$project['status_badge']"
                     :statusLabel="__($project['status_label'])"
                     :icon="$project['icon']"
-                    :desc="__($project['desc_key'])"
+                    :desc="__($project['summary_key'] ?? $project['desc_key'])"
                     :link="$project['link']"
                     :deploy="$project['deploy'] ?? null"
                     :mobileLink="$project['mobile_link'] ?? null"

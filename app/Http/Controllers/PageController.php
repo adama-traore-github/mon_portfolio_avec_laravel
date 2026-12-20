@@ -46,7 +46,7 @@ class PageController extends Controller
 
         return view('pages.project', [
             'project' => $project,
-            'relatedProjects' => array_slice($relatedProjects, 0, 3),
+            'relatedProjects' => array_slice($relatedProjects, 0, 2),
             'owner' => $this->portfolioService->getOwner(),
         ]);
     }

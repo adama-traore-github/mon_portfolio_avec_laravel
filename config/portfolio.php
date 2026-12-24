@@ -445,7 +445,7 @@ return [
             'icon' => 'fa-server',
             'desc_key' => 'desc_event_api',
             'summary_key' => 'summary_event_api',
-            'link' => 'https://github.com/adama-traore-github/_site_d_evenement_backend_nodes_js',
+            'link' => 'https://github.com/adama-traore-github/event-ticketing-api',
             'deploy' => null,
             'mobile_link' => null,
             'show_github' => true,

@@ -1,18 +1,55 @@
 @php
     $ownerData = $owner ?? config('portfolio.owner', []);
     $ownerName = $ownerData['name'] ?? 'Adama Traoré';
+    $siteUrl = rtrim($ownerData['site_url'] ?? url('/'), '/');
+    $rawTitle = trim($__env->yieldContent('title'));
+    $pageTitle = $rawTitle !== ''
+        ? (str_contains($rawTitle, $ownerName) ? $rawTitle : $rawTitle.' - '.$ownerName)
+        : $ownerName.' - '.__('Software Engineer');
     $metaDesc = trim($__env->yieldContent('meta_description')) ?: __('Meta Description');
+    $metaDesc = \Illuminate\Support\Str::limit($metaDesc, 158);
+    $personId = $siteUrl.'/#person';
     $structuredData = [
         '@context' => 'https://schema.org',
-        '@type' => 'Person',
-        'name' => $ownerName,
-        'jobTitle' => __('Software Engineer'),
-        'url' => $ownerData['site_url'] ?? url('/'),
-        'email' => isset($ownerData['email']) ? 'mailto:'.$ownerData['email'] : null,
-        'sameAs' => array_values(array_filter([
-            $ownerData['github'] ?? null,
-            $ownerData['linkedin'] ?? null,
-        ])),
+        '@graph' => [
+            array_filter([
+                '@type' => 'Person',
+                '@id' => $personId,
+                'name' => $ownerName,
+                'givenName' => 'Adama',
+                'familyName' => 'Traoré',
+                'alternateName' => $ownerData['short_name'] ?? null,
+                'jobTitle' => __('Software Engineer'),
+                'description' => $metaDesc,
+                'url' => $siteUrl,
+                'image' => asset('images/adama.png'),
+                'email' => isset($ownerData['email']) ? 'mailto:'.$ownerData['email'] : null,
+                'address' => [
+                    '@type' => 'PostalAddress',
+                    'addressCountry' => 'BF',
+                ],
+                'alumniOf' => [
+                    '@type' => 'CollegeOrUniversity',
+                    'name' => 'Université Virtuelle du Burkina Faso (UVBF)',
+                ],
+                'knowsAbout' => [
+                    'Laravel', 'Flutter', 'Node.js', 'PHP', 'PostgreSQL', 'REST API',
+                    'OWASP', 'TailwindCSS', 'Firebase', 'Supabase', 'Docker', 'DevOps',
+                ],
+                'sameAs' => array_values(array_filter([
+                    $ownerData['github'] ?? null,
+                    $ownerData['linkedin'] ?? null,
+                ])),
+            ]),
+            array_filter([
+                '@type' => 'WebSite',
+                '@id' => $siteUrl.'/#website',
+                'url' => $siteUrl,
+                'name' => $ownerName.' - '.__('Software Engineer'),
+                'inLanguage' => ['fr', 'en'],
+                'author' => ['@id' => $personId],
+            ]),
+        ],
     ];
 @endphp
 <!DOCTYPE html>
@@ -20,28 +57,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title') - {{ $ownerName }}</title>
+    <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $metaDesc }}">
+    <meta name="author" content="{{ $ownerName }}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#0f172a">
     <link rel="canonical" href="{{ url()->current() }}">
 
     <!-- Open Graph / Twitter Card -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="@yield('title') - {{ $ownerName }}">
+    <meta property="og:site_name" content="{{ $ownerName }}">
+    <meta property="og:title" content="{{ $pageTitle }}">
     <meta property="og:description" content="{{ $metaDesc }}">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="{{ asset('images/adama.png') }}?v={{ @filemtime(public_path('images/adama.png')) }}">
+    <meta property="og:image:alt" content="{{ $ownerName }} — {{ __('Software Engineer') }}">
     <meta property="og:locale" content="{{ app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US' }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('title') - {{ $ownerName }}">
+    <meta name="twitter:title" content="{{ $pageTitle }}">
     <meta name="twitter:description" content="{{ $metaDesc }}">
     <meta name="twitter:image" content="{{ asset('images/adama.png') }}?v={{ @filemtime(public_path('images/adama.png')) }}">
+    <meta name="twitter:image:alt" content="{{ $ownerName }} — {{ __('Software Engineer') }}">
 
     <!-- Favicons -->
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
 
     <!-- Données structurées JSON-LD -->
-    <script type="application/ld+json">{!! json_encode(array_filter($structuredData), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    <script type="application/ld+json">{!! json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    @stack('structured_data')
 
     <!-- Polices -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

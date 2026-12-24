@@ -3,6 +3,36 @@
 @section('title', __($project['title']))
 @section('meta_description', __($project['desc_key']))
 
+@push('structured_data')
+<script type="application/ld+json">{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => __('Home'), 'item' => route('home')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => __('Projects'), 'item' => route('home').'#projects'],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => __($project['title']), 'item' => route('projects.show', ['id' => $project['id']])],
+            ],
+        ],
+        [
+            '@type' => 'CreativeWork',
+            'name' => __($project['title']),
+            'description' => __($project['desc_key']),
+            'url' => route('projects.show', ['id' => $project['id']]),
+            'keywords' => $project['tech'] ?? '',
+            'genre' => __($project['category_name']),
+            'inLanguage' => app()->getLocale(),
+            'author' => [
+                '@type' => 'Person',
+                'name' => $owner['name'] ?? 'Adama Traoré',
+                'url' => route('home'),
+            ],
+        ],
+    ],
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
+
 @section('content')
 @php
     $colorClasses = [

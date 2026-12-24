@@ -280,5 +280,6 @@
     "summary_event_api": "API REST Node.js pour la billetterie événementielle avec authentification JWT, rôles RBAC et paiements Stripe.",
     "summary_shopeasy": "Application Flutter d'e-commerce avec catalogue dynamique, panier complet et interface Material claire et moderne.",
     "summary_immogestion": "SaaS immobilier Laravel 11 multi-rôles pour gérer biens, locataires, contrats et accès sécurisés.",
-    "summary_lovematch": "Application web Java EE avec messagerie temps réel, persistance PostgreSQL et pipeline de build Maven/Tomcat."
+    "summary_lovematch": "Application web Java EE avec messagerie temps réel, persistance PostgreSQL et pipeline de build Maven/Tomcat.",
+    "Home Title": "Adama Traoré | Ingénieur Logiciel Full-Stack Laravel & Flutter"
 }

@@ -16,11 +16,14 @@
             <div class="w-full lg:w-7/12 text-center lg:text-left">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-6">
                     <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                    {{ $ownerData['name'] ?? 'Adama Traoré' }}
+                    {{ __('Full-Stack Web & Mobile') }}
                 </div>
 
                 <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-[1.15] mb-6 tracking-tight">
-                    {{ __('Software Engineer') }}
+                    {{ $ownerData['name'] ?? 'Adama Traoré' }}
+                    <span class="block text-xl sm:text-2xl md:text-3xl text-cyan-400 font-bold mt-3">
+                        {{ __('Software Engineer') }}
+                    </span>
                 </h1>
 
                 <!-- Stack principale -->

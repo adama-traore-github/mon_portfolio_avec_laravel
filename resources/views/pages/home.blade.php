@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('Home'))
+@section('title', __('Home Title'))
 
 @section('content')
     @include('sections.hero', ['owner' => $owner])

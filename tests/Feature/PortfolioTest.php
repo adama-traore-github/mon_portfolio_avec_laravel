@@ -6,6 +6,16 @@ use Tests\TestCase;
 
 class PortfolioTest extends TestCase
 {
+    public function test_home_page_displays_social_publisher_project(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('Social Publisher (TikTok &amp; Facebook)', false);
+        $response->assertSee('Python / FastAPI / Meta Graph API / TikTok API');
+        $response->assertSeeInOrder(['Social Publisher (TikTok &amp; Facebook)', 'Auto-Recap'], false);
+    }
+
     public function test_home_page_displays_auto_recap_project(): void
     {
         $response = $this->get('/');
@@ -67,6 +77,13 @@ class PortfolioTest extends TestCase
 
     public function test_project_detail_page_renders_and_returns_404_for_unknown_project(): void
     {
+        $this->get('/projects/social-publisher')
+            ->assertStatus(200)
+            ->assertSee('Social Publisher (TikTok &amp; Facebook)', false)
+            ->assertSee('Auth X-API-Key')
+            ->assertSee('Adapters TikTok / Meta')
+            ->assertSee('https://github.com/adama-traore-github/publication_automatique', false);
+
         $this->get('/projects/auto-recap')
             ->assertStatus(200)
             ->assertSee('Auto-Recap')
@@ -100,6 +117,7 @@ class PortfolioTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+        $response->assertSee('/projects/social-publisher', false);
         $response->assertSee('/projects/auto-recap', false);
     }
 

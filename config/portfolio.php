@@ -151,6 +151,33 @@ return [
 
     'projects' => [
         [
+            'id' => 'social-publisher',
+            'title' => 'Social Publisher (TikTok & Facebook)',
+            'tech' => 'Python / FastAPI / Meta Graph API / TikTok API',
+            'color' => 'cyan',
+            'category' => 'backend',
+            'category_name' => 'API REST & Service',
+            'status_badge' => 'repo',
+            'status_label' => 'API REST',
+            'icon' => 'fa-share-nodes',
+            'desc_key' => 'desc_social_publisher',
+            'summary_key' => 'summary_social_publisher',
+            'link' => 'https://github.com/adama-traore-github/publication_automatique',
+            'deploy' => null,
+            'mobile_link' => null,
+            'show_github' => true,
+            'is_featured' => true,
+            'context_key' => 'ctx_social_publisher',
+            'role_key' => 'role_solo_backend',
+            'features' => ['feat_social_publisher_1', 'feat_social_publisher_2', 'feat_social_publisher_3'],
+            'architecture_steps' => [
+                'Auth X-API-Key',
+                'API FastAPI & Ports',
+                'Adapters TikTok / Meta',
+                'Jobs Async & Media Store',
+            ],
+        ],
+        [
             'id' => 'auto-recap',
             'title' => 'Auto-Recap',
             'tech' => 'Python / Gemini / Whisper / FFmpeg',

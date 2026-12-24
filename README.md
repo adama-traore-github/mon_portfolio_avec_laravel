@@ -13,7 +13,7 @@ Portfolio web personnel présentant mes compétences, expériences professionnel
 
 - **Accueil (`/`)** :
   - **Hero & À Propos** : Positionnement Full-Stack, sécurité applicative (OWASP) et image optimisée WebP/PNG.
-  - **Réalisations (`projects`)** : Catalogue filtrable avec pagination réactive.
+  - **Réalisations (`projects`)** : Catalogue filtrable avec pagination réactive (dont *Social Publisher (TikTok & Facebook)*, *Auto-Recap*, *Safrimat Immo*, *Fruits & Légumes*, *SecureProtocol*).
   - **Compétences & Certifications** : Données centralisées dans `config/portfolio.php` via `PortfolioService`.
   - **Expérience** : Parcours professionnel (Safrimat Burkina, ETP4A).
   - **Contact** : Formulaire AJAX via FormSubmit avec validation HTML5, champ honeypot (`_honey`) et vérification HTTP stricte (`response.ok`).
